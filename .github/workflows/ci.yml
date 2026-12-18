@@ -158,53 +158,13 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
-  tag:
-    name: Tag
-    needs: package
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Delete existing "latest" release and tag
-        run: |
-          gh release delete latest --cleanup-tag --yes || true
-          # The tag may exist without a release, so delete it explicitly
-          git push origin :refs/tags/latest || true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - uses: rickstaa/action-create-tag@v1
-        with:
-          tag: latest
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-
   release:
     name: Release
-    needs: [package, tag]
-    if: |
-      always() &&
-      needs.package.result == 'success' &&
-      (needs.tag.result == 'success' || needs.tag.result == 'skipped') &&
-      github.event_name == 'push' &&
-      (startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
-    runs-on: ubuntu-latest
+    needs: package
     permissions:
       contents: write
-    steps:
-      - name: Download archives
-        uses: actions/download-artifact@v8
-        with:
-          name: release-packages
-          path: dist
-
-      - name: Release
-        uses: svenstaro/upload-release-action@v2
-        with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: "dist/*.tar.gz"
-          tag: ${{ github.ref_type == 'tag' && github.ref_name || 'latest' }}
-          file_glob: true
-          overwrite: true
+      actions: read
+    uses: srcdslab/ci-workflows/.github/workflows/shared_release_plugin.yml@v1
+    with:
+      artifact-pattern: release-packages
+      prepackaged: true

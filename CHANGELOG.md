@@ -3,6 +3,14 @@
 This is the srcdslab fork of [angelfor3v3r/source-tickrate](https://github.com/angelfor3v3r/source-tickrate).
 Fork versions are `X.Y.Z-srcdslab`, starting after upstream 1.4.5.
 
+## [1.4.7-srcdslab] - 2026-12-18
+
+### Changed
+
+- CI: releases go through the shared `srcdslab/ci-workflows` release workflow, which publishes the
+  archives of the `package` job as they are. The old `tag` job deleted `latest` before creating
+  the tag with a Docker action, and could leave the repository without a release.
+
 ## [1.4.6-srcdslab] - 2026-11-21
 
 ### Changed

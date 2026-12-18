@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.15)
 
 project(tickrate
-    VERSION 1.4.6
+    VERSION 1.4.7
     LANGUAGES CXX C)
 
 # srcdslab fork of angelfor3v3r/source-tickrate, shown by `plugin_print`.
