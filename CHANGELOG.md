@@ -3,6 +3,12 @@
 This is the srcdslab fork of [angelfor3v3r/source-tickrate](https://github.com/angelfor3v3r/source-tickrate).
 Fork versions are `X.Y.Z-srcdslab`, starting after upstream 1.4.5.
 
+## [1.4.8-srcdslab] - 2026-12-25
+
+### Changed
+
+- CI: Dependabot PRs are squashed by the shared `srcdslab/ci-workflows` workflow once CI is green (GitHub blocks the old `pull_request_target` workflow since 2026-12-02).
+
 ## [1.4.7-srcdslab] - 2026-12-18
 
 ### Changed
